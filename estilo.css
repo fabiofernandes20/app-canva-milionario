@@ -1,0 +1,277 @@
+
+/* ── Tokens: ajuste pela identidade visual do cliente ───────────────────── */
+:root {
+  --fundo: #170c18;          /* MESMA cor usada nos prompts das imagens */
+  --fundo-2: #21122a;
+  --texto: #fdf0f7;
+  --texto-suave: #d9c2d3;
+  --acento: #ff4fa3;         /* rosa da marca */
+  --amarelo: #ffc83d;        /* coroa: botões de assinatura */
+  --violeta: #9b6bff;
+  --acento-texto: #1c0b1a;
+  --linha: rgb(253 240 247 / 0.13);
+  --painel: rgb(23 12 24 / 0.66);
+  --mistura: lighten;
+
+  --fonte-titulo: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --fonte-texto: "Nunito Sans", system-ui, sans-serif;
+
+  --raio: 22px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --largura: 1240px;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 clamp(16px, 1.05vw, 18px)/1.65 var(--fonte-texto);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+/* Grão de filme: tira o aspecto "liso de IA" */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grao 1s steps(4) infinite;
+}
+@keyframes grao { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 600; line-height: 1.04; margin: 0 0 .5em; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(40px, 5vw, 76px); }
+h2 { font-size: clamp(32px, 4.2vw, 64px); }
+h3 { font-size: clamp(21px, 1.8vw, 27px); font-weight: 500; }
+p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
+
+/* ── Topo ──────────────────────────────────────────────────────────────── */
+.topo {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px var(--gutter);
+  transition: background .4s var(--ease), backdrop-filter .4s;
+}
+.topo.rolou { background: rgb(23 12 24 / .6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.marca { text-decoration: none; display: flex; align-items: center; }
+.marca-logo { height: 54px; width: auto; mix-blend-mode: lighten; }
+.marca-texto { font-family: var(--fonte-titulo); font-size: 22px; letter-spacing: .02em; }
+.menu { display: flex; gap: 28px; align-items: center; font-size: 14px; letter-spacing: .04em; }
+.menu a { text-decoration: none; opacity: .8; transition: opacity .3s; }
+.menu a:hover { opacity: 1; }
+.menu-cta { border: 1px solid var(--linha); padding: 9px 16px; border-radius: 999px; opacity: 1 !important; }
+@media (max-width: 760px) { .menu a:not(.menu-cta) { display: none; } }
+
+/* ── Abertura cinematográfica ──────────────────────────────────────────── */
+.cine { position: relative; height: var(--altura, 400vh); }
+.cine-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.cine-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cine-vinheta {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(0 0 0 / .45) 100%),
+    linear-gradient(to bottom, transparent 70%, var(--fundo) 100%);
+}
+.momento {
+  position: absolute; inset: auto var(--gutter) 12vh; max-width: 720px;
+  opacity: 0; transform: translateY(24px); filter: blur(6px);
+  transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s var(--ease);
+  pointer-events: none;
+}
+.momento.ativo { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+.momento--direita { left: auto; right: var(--gutter); }
+.momento--centro { left: 50%; right: auto; transform: translate(-50%, 24px); text-align: center; width: min(640px, calc(100% - 2 * var(--gutter))); }
+.momento--centro.ativo { transform: translate(-50%, 0); }
+.titulo-abertura { margin-bottom: .3em; }
+.apoio { font-size: clamp(16px, 1.3vw, 20px); margin: 0; }
+.destaque { font-family: var(--fonte-titulo); font-size: clamp(24px, 2.8vw, 42px); line-height: 1.2; color: var(--texto); margin: 0 0 .6em; }
+.destaque:last-child { margin: 0; }
+.cine-dica {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 8px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; opacity: .6;
+  transition: opacity .5s;
+}
+.cine-dica span { width: 1px; height: 38px; background: linear-gradient(var(--texto), transparent); animation: dica 2s var(--ease) infinite; }
+@keyframes dica { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.cine.andou .cine-dica { opacity: 0; }
+
+/* ── Painéis (todo texto mora num painel) ──────────────────────────────── */
+.painel {
+  position: relative;
+  background: var(--painel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: clamp(24px, 3.2vw, 48px);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+}
+.painel--vidro { background: rgb(23 12 24 / .5); }
+.painel > :last-child { margin-bottom: 0; }
+.rotulo { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .22em; color: var(--acento); margin-bottom: 18px; }
+
+/* ── Seções ────────────────────────────────────────────────────────────── */
+.secao {
+  position: relative; isolation: isolate; overflow: clip;
+  min-height: 100vh; padding: 18vh var(--gutter);
+  display: grid; align-content: center;
+}
+.secao-grade { width: 100%; max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 560px) 1fr; }
+.secao-grade--direita { grid-template-columns: 1fr minmax(0, 560px); }
+.secao-grade--direita > .painel { grid-column: 2; }
+.secao--larga { gap: 28px; justify-items: center; }
+.painel--cabecalho { width: 100%; max-width: var(--largura); }
+.cartoes { width: 100%; max-width: var(--largura); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.cartao h3 { margin-bottom: .4em; }
+.cartao { transition: transform .5s var(--ease), border-color .5s; }
+.cartao:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--acento) 50%, transparent); }
+.passos { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: p; display: grid; gap: 22px; }
+.passos li { counter-increment: p; display: grid; grid-template-columns: 42px 1fr; column-gap: 12px; }
+.passos li::before { content: counter(p, decimal-leading-zero); grid-row: span 2; font-family: var(--fonte-titulo); color: var(--acento); font-size: 22px; }
+.passos strong { font-weight: 600; }
+.passos span { color: var(--texto-suave); }
+
+/* ── Arte: imagens fundidas ao fundo (nunca retângulo com borda) ───────── */
+.arte {
+  position: absolute; z-index: -1; pointer-events: none;
+  object-fit: cover; mix-blend-mode: var(--mistura);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.arte--direita, .arte--esquerda { top: 0; bottom: 0; width: 64vw; height: 100%; }
+.arte--direita {
+  right: 0;
+  -webkit-mask-image: linear-gradient(to left, #000 38%, transparent 96%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+          mask-image: linear-gradient(to left, #000 38%, transparent 96%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+}
+.arte--esquerda {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 38%, transparent 96%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+          mask-image: linear-gradient(to right, #000 38%, transparent 96%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+}
+.arte--fundo {
+  inset: 0; width: 100%; height: 100%; opacity: .5;
+  /* closest-side: a elipse zera exatamente na borda, então nunca sobra linha reta */
+  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 100%), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+          mask-image: radial-gradient(closest-side, #000 35%, transparent 100%), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+.arte--suave { opacity: .32; }
+/* Parallax leve aplicado pelo app.js */
+.arte[data-parallax] { will-change: transform; }
+
+/* ── Botões ────────────────────────────────────────────────────────────── */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: 800 16px/1 var(--fonte-texto); letter-spacing: .02em; text-decoration: none; cursor: pointer;
+  color: var(--acento-texto); background: var(--amarelo); border: 0;
+  box-shadow: 0 10px 34px -10px rgb(255 200 61 / .55); border-radius: 999px;
+  padding: 17px 30px; transition: transform .4s var(--ease), filter .3s;
+}
+.botao:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.botao[disabled] { opacity: .6; cursor: progress; }
+
+/* ── Rodapé ────────────────────────────────────────────────────────────── */
+.rodape { padding: 0 var(--gutter) 40px; }
+.rodape-painel { max-width: var(--largura); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; font-size: 14px; color: var(--texto-suave); padding: 24px 32px; }
+
+/* ── Revelar ao rolar ──────────────────────────────────────────────────── */
+.revelar { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
+.revelar.visto { opacity: 1; transform: none; }
+
+/* ── Celular ───────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .secao { padding: 14vh var(--gutter); min-height: auto; }
+  .secao-grade, .secao-grade--direita { grid-template-columns: 1fr; }
+  .secao-grade--direita > .painel { grid-column: 1; }
+  .arte--direita, .arte--esquerda { left: 0; right: 0; width: 100%; height: 70%; opacity: .55;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 55%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 55%, transparent); }
+  .momento, .momento--direita { left: var(--gutter); right: var(--gutter); bottom: 10vh; }
+  .momento--centro { left: 50%; right: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .revelar, .momento:first-of-type { opacity: 1; transform: none; filter: none; }
+  .cine { height: 100svh; }
+  .momento:not(:first-of-type), .cine-dica { display: none; }
+}
+
+/* ── App Canva Milionário: peças próprias ──────────────────────────────── */
+::selection { background: var(--acento); color: var(--acento-texto); }
+h1 em, .titulo-abertura em { font-style: normal; color: var(--acento); }
+h1 { font-weight: 800; letter-spacing: -.035em; }
+strong { color: var(--texto); font-weight: 800; }
+.marca-texto-rosa { color: var(--acento); }
+.preco-inline { color: var(--amarelo); white-space: nowrap; }
+.menu-cta { background: var(--amarelo); color: var(--acento-texto); border-color: transparent; font-weight: 800; }
+.link-sutil { display: inline-block; margin-top: 6px; color: var(--acento); font-weight: 700; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--acento) 40%, transparent); padding-bottom: 2px; }
+.link-sutil:hover { border-color: var(--acento); }
+
+/* Selos coloridos nos cartões: as três cores da marca, sem ícone genérico */
+.selo { display: inline-block; font: 800 12px/1 var(--fonte-texto); letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; margin-bottom: 18px; }
+.selo--rosa { background: color-mix(in srgb, var(--acento) 18%, transparent); color: #ff8cc4; }
+.selo--amarelo { background: color-mix(in srgb, var(--amarelo) 16%, transparent); color: var(--amarelo); }
+.selo--violeta { background: color-mix(in srgb, var(--violeta) 22%, transparent); color: #c3a6ff; }
+.cartoes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cartao { grid-column: span 2; }
+.cartao--grande { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 320px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--acento) 22%, var(--painel)), var(--painel) 60%); }
+.cartao--grande .selo { align-self: flex-start; }
+.cartao--grande h3 { font-size: clamp(24px, 2.3vw, 34px); }
+.cartao--largo { grid-column: span 4; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.cartao--largo .selo { margin: 0; }
+.cartao--largo h3 { margin: 0; }
+@media (max-width: 980px) { .cartoes { grid-template-columns: 1fr 1fr; } .cartao, .cartao--largo { grid-column: span 1; } .cartao--grande { grid-column: 1 / -1; grid-row: auto; min-height: 0; } .cartao--largo { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .cartoes { grid-template-columns: 1fr; } }
+
+/* Passos com cores alternadas */
+.passos li:nth-child(3n+2)::before { color: var(--amarelo); }
+.passos li:nth-child(3n)::before { color: var(--violeta); }
+
+/* Planos */
+.painel--centro { text-align: center; }
+.secao--planos .painel--cabecalho { max-width: 760px; }
+.planos { width: 100%; max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: stretch; }
+.plano { display: flex; flex-direction: column; gap: 4px; }
+.plano h3 { font-size: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: var(--texto-suave); margin-bottom: .2em; }
+.plano-preco { font: 800 clamp(52px, 6vw, 80px)/1 var(--fonte-titulo); letter-spacing: -.04em; color: var(--texto); margin: 6px 0 14px; }
+.plano-preco span { font-size: .36em; vertical-align: .95em; margin-right: 4px; letter-spacing: 0; }
+.plano-preco small { font: 600 16px var(--fonte-texto); letter-spacing: 0; color: var(--texto-suave); margin-left: 6px; }
+.plano .botao { margin-top: auto; align-self: stretch; }
+.plano > p:not(.plano-preco) { flex: 1; }
+.plano--destaque { border-color: color-mix(in srgb, var(--amarelo) 55%, transparent);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--acento) 26%, var(--painel)), var(--painel) 70%);
+  box-shadow: 0 30px 80px -40px rgb(255 79 163 / .6); }
+.plano-fita { position: absolute; top: 0; right: 28px; transform: translateY(-50%); background: var(--acento); color: #fff; font: 800 12px/1 var(--fonte-texto); letter-spacing: .12em; text-transform: uppercase; padding: 9px 14px; border-radius: 999px; }
+.botao--contorno { background: transparent; color: var(--texto); box-shadow: inset 0 0 0 1.5px var(--amarelo); }
+.botao--contorno:hover { background: var(--amarelo); color: var(--acento-texto); }
+@media (max-width: 720px) { .planos { grid-template-columns: 1fr; gap: 30px; } }
+
+/* Chamada final */
+.secao--final { justify-items: center; }
+.painel--final { max-width: 720px; display: grid; justify-items: center; }
+.logo-final { width: min(300px, 70%); height: auto; mix-blend-mode: lighten; margin-bottom: 18px; }
+.botao--grande { font-size: 18px; padding: 21px 40px; }
+
+/* Rodapé com logo */
+.rodape-logo { height: 54px; width: auto; mix-blend-mode: lighten; }
+.rodape-painel a { text-decoration: none; color: var(--acento); font-weight: 700; }
+
+/* Botão flutuante de assinatura (no lugar do WhatsApp) */
+.cta-flutuante {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60;
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 800 15px/1 var(--fonte-texto); text-decoration: none;
+  color: var(--acento-texto); background: var(--amarelo); padding: 16px 22px; border-radius: 999px;
+  box-shadow: 0 14px 40px -8px rgb(255 79 163 / .55), 0 0 0 1px rgb(255 255 255 / .25) inset;
+  transform: translateY(140%); opacity: 0; transition: transform .5s var(--ease), opacity .4s;
+}
+.cta-flutuante.visivel { transform: none; opacity: 1; }
+.cta-flutuante svg { width: 20px; height: 20px; color: var(--acento); }
+@media (max-width: 600px) {
+  .cta-flutuante { left: 16px; right: 16px; justify-content: center; }
+  .marca-logo { height: 38px; }
+  .menu-cta { padding: 9px 12px; font-size: 13px; }
+}
