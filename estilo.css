@@ -57,7 +57,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 }
 .topo.rolou { background: rgb(23 12 24 / .6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .marca { text-decoration: none; display: flex; align-items: center; }
-.marca-logo { height: 54px; width: auto; mix-blend-mode: lighten; }
+.marca-logo { height: 54px; width: auto; }
 .marca-texto { font-family: var(--fonte-titulo); font-size: 22px; letter-spacing: .02em; }
 .menu { display: flex; gap: 28px; align-items: center; font-size: 14px; letter-spacing: .04em; }
 .menu a { text-decoration: none; opacity: .8; transition: opacity .3s; }
@@ -198,7 +198,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   .momento:not(:first-of-type), .cine-dica { display: none; }
 }
 
-/* ── App Canva Milionário: peças próprias ──────────────────────────────── */
+/* ── App Rôh Ensina: peças próprias ──────────────────────────────── */
 ::selection { background: var(--acento); color: var(--acento-texto); }
 h1 em, .titulo-abertura em { font-style: normal; color: var(--acento); }
 h1 { font-weight: 800; letter-spacing: -.035em; }
@@ -252,11 +252,11 @@ strong { color: var(--texto); font-weight: 800; }
 /* Chamada final */
 .secao--final { justify-items: center; }
 .painel--final { max-width: 720px; display: grid; justify-items: center; }
-.logo-final { width: min(300px, 70%); height: auto; mix-blend-mode: lighten; margin-bottom: 18px; }
+.logo-final { width: min(300px, 70%); height: auto; margin-bottom: 18px; }
 .botao--grande { font-size: 18px; padding: 21px 40px; }
 
 /* Rodapé com logo */
-.rodape-logo { height: 54px; width: auto; mix-blend-mode: lighten; }
+.rodape-logo { height: 54px; width: auto; }
 .rodape-painel a { text-decoration: none; color: var(--acento); font-weight: 700; }
 
 /* Botão flutuante de assinatura (no lugar do WhatsApp) */
