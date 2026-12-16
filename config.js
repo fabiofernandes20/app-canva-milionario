@@ -7,7 +7,7 @@ window.SITE = {
   frames: {
     total: 160,
     desktop: "assets/frames/desktop/f_{n}.webp?v=3",
-    mobile: "assets/frames/mobile/f_{n}.webp?v=3",
+    mobile: "assets/frames/mobile/f_{n}.webp?v=4",
     // celular: ponto da cena que fica no centro da tela no início e no fim da rolagem (0 = esquerda, 1 = direita)
     foco: { inicio: 0.2, fim: 0.68 },
   },
